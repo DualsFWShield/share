@@ -1,8 +1,10 @@
-const CACHE_NAME = 'aethershare-v6';
+const CACHE_NAME = 'aethershare-v7';
 const ASSETS = [
     './',
     './index.html',
     './style.css',
+    './dfws-adapter.css',
+    './dfws-bridge.js',
     './script.js',
     './nfc.js',
     './features.js',
@@ -48,7 +50,8 @@ self.addEventListener('fetch', (event) => {
         fetch(event.request)
             .then((networkResponse) => {
                 // If we get a valid response from the network, cache it and return it
-                if (networkResponse && networkResponse.status === 200 && networkResponse.type === 'basic') {
+                const isDfws = event.request.url.startsWith('https://ui.dualsfwshield.be/DFWS-Core/');
+                if (networkResponse && networkResponse.status === 200 && (networkResponse.type === 'basic' || isDfws)) {
                     const responseToCache = networkResponse.clone();
                     caches.open(CACHE_NAME).then((cache) => {
                         cache.put(event.request, responseToCache);

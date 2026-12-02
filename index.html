@@ -1,10 +1,17 @@
 <!DOCTYPE html>
-<html lang="en">
+<html
+    lang="en"
+    data-dfws-app="aethershare"
+    data-dfws-default-style="liquid-glass"
+    data-dfws-default-preset="deep-ocean"
+    data-dfws-default-accent="#00e5ff"
+>
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>AetherShare | Serverless Omnishare</title>
+    <script>(function(){try{var r=document.documentElement,id=r.getAttribute('data-dfws-app')||'aethershare',s=JSON.parse(localStorage.getItem('dfws_theme_v1_'+id)||localStorage.getItem('dfws_theme_v1_shared')||'{}');r.setAttribute('data-dfws-style',s.style||r.getAttribute('data-dfws-default-style')||'liquid-glass');r.setAttribute('data-dfws-preset',s.preset||r.getAttribute('data-dfws-default-preset')||'deep-ocean');if(s.preset==='light')r.setAttribute('data-dfws-scheme','light');}catch(_){}})();</script>
 
     <meta name="description" content="Share files without a server. URL, P2P, NFC (Tap to Share), and QR Stream — all client-side.">
     <meta property="og:title" content="AetherShare — Serverless Omnishare">
@@ -32,7 +39,9 @@
     </script>
 
     <!-- Styles -->
+    <link rel="stylesheet" href="https://ui.dualsfwshield.be/DFWS-Core/css/dfws-core.css" crossorigin="anonymous">
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="dfws-adapter.css">
 </head>
 
 <body>
@@ -48,6 +57,10 @@
 
         <!-- Header -->
         <header>
+            <div class="aether-dfws-bar">
+                <button type="button" id="btn-aether-appearance" class="aether-dfws-btn" title="Apparence &amp; Thème DFWS" aria-label="Apparence &amp; Thème DFWS">🎨</button>
+                <button type="button" id="btn-aether-switcher" class="aether-dfws-btn" title="Suite DFWApps" aria-label="Ouvrir le sélecteur d'applications DFWApps">⊞</button>
+            </div>
             <h1 class="logo">Aether<span>Share</span></h1>
             <p class="tagline">Serverless · Encrypted · Every Channel</p>
             <div id="header-room-pill" class="header-room-pill hidden" title="Cliquer pour copier le code du salon">
@@ -620,6 +633,7 @@
     <script src="qrstream.js"></script>
     <script src="features.js"></script>
     <script src="script.js"></script>
+    <script type="module" src="dfws-bridge.js"></script>
 
     <!-- Service Worker Registration (Guarded for supported origins: HTTPS or localhost) -->
     <script>
