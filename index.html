@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html
     lang="en"
-    data-dfws-app="aethershare"
+    data-dfws-app="dfwshare"
     data-dfws-default-style="liquid-glass"
     data-dfws-default-preset="deep-ocean"
     data-dfws-default-accent="#00e5ff"
@@ -10,11 +10,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>AetherShare | Serverless Omnishare</title>
-    <script>(function(){try{var r=document.documentElement,id=r.getAttribute('data-dfws-app')||'aethershare',s=JSON.parse(localStorage.getItem('dfws_theme_v1_'+id)||localStorage.getItem('dfws_theme_v1_shared')||'{}');r.setAttribute('data-dfws-style',s.style||r.getAttribute('data-dfws-default-style')||'liquid-glass');r.setAttribute('data-dfws-preset',s.preset||r.getAttribute('data-dfws-default-preset')||'deep-ocean');if(s.preset==='light')r.setAttribute('data-dfws-scheme','light');}catch(_){}})();</script>
+    <title>DFWShare | Serverless Omnishare</title>
+    <link rel="icon" type="image/svg+xml" href="icon.svg">
+    <link rel="apple-touch-icon" href="icon.svg">
+    <script>(function(){try{var r=document.documentElement,id=r.getAttribute('data-dfws-app')||'dfwshare',s=JSON.parse(localStorage.getItem('dfws_theme_v1_'+id)||localStorage.getItem('dfws_theme_v1_aethershare')||localStorage.getItem('dfws_theme_v1_shared')||'{}');r.setAttribute('data-dfws-style',s.style||r.getAttribute('data-dfws-default-style')||'liquid-glass');r.setAttribute('data-dfws-preset',s.preset||r.getAttribute('data-dfws-default-preset')||'deep-ocean');if(s.preset==='light')r.setAttribute('data-dfws-scheme','light');}catch(_){}})();</script>
 
     <meta name="description" content="Share files without a server. URL, P2P, NFC (Tap to Share), and QR Stream — all client-side.">
-    <meta property="og:title" content="AetherShare — Serverless Omnishare">
+    <meta property="og:title" content="DFWShare — Serverless Omnishare">
     <meta property="og:description" content="Encrypted, serverless file sharing through every channel imaginable.">
     <meta property="og:type" content="website">
 
@@ -61,7 +63,7 @@
                 <button type="button" id="btn-aether-appearance" class="aether-dfws-btn" title="Apparence &amp; Thème DFWS" aria-label="Apparence &amp; Thème DFWS">🎨</button>
                 <button type="button" id="btn-aether-switcher" class="aether-dfws-btn" title="Suite DFWApps" aria-label="Ouvrir le sélecteur d'applications DFWApps">⊞</button>
             </div>
-            <h1 class="logo">Aether<span>Share</span></h1>
+            <h1 class="logo">DFW<span>Share</span></h1>
             <p class="tagline">Serverless · Encrypted · Every Channel</p>
             <div id="header-room-pill" class="header-room-pill hidden" title="Cliquer pour copier le code du salon">
                 <span class="pulse-dot"></span>

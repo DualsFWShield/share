@@ -1,0 +1,12 @@
+{
+    "android":  {
+                    "allowMixedContent":  true
+                },
+    "appName":  "DFWShare",
+    "server":  {
+                   "androidScheme":  "https"
+               },
+    "webDir":  "www",
+    "appId":  "be.dualsfwshield.dfwshare",
+    "bundledWebRuntime":  false
+}
