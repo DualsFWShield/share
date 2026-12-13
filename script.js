@@ -2157,6 +2157,20 @@ class App {
 
     _downloadBlob(blob, filename = 'download') {
         if (!blob) return;
+        const nativeSaver = window.Capacitor?.isNativePlatform?.() && window.Capacitor?.Plugins?.DFWSLauncher?.saveFile;
+        if (typeof nativeSaver === 'function') {
+            const reader = new FileReader();
+            reader.onload = () => {
+                nativeSaver({
+                    filename,
+                    mimeType: blob.type || 'application/octet-stream',
+                    data: String(reader.result || ''),
+                    encoding: 'base64'
+                }).catch((err) => console.warn('Native saveFile failed:', err));
+            };
+            reader.readAsDataURL(blob);
+            return;
+        }
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url;
